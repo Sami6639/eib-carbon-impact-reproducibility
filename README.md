@@ -1,103 +1,48 @@
-# Carbon Impact Comparability in Green Bond Finance
+# How Green Are Green Bonds? The Role of Financing in Portfolio Carbon Metrics
 
-Replication materials aligned with the manuscript revision of 8 October 2026.
+Research manuscript v3.2 | 13 December 2026
+
+This v3.2 replication release contains the analysis code, frozen data extracts and output files for the article and supplementary information. It is self-contained after dependency installation. The manuscript and author correspondence are not part of this release. All financial comparisons are descriptive and retrospective.
+
+## Run from this directory
+Use an isolated Python 3.12 environment. Install the versions in requirements.txt, then execute
+
+    python -m pip install -r requirements.txt
+    python run.py
+
+The second command runs offline. The archived sources are frozen inputs and decision logs. No subscription database or account is required. The run expands each study module into a temporary folder, executes it, checks 24 corresponding CSV files against the inputs under checks/data, and runs checks/verify.py, exhibits.py, review.py and sensitivity.py. The latter regenerate checks/results, tables.json and the three main figures in PNG and PDF. Environment-specific fonts, image metadata and last decimals can vary. SHA256SUMS.txt covers the files as distributed, before rerunning. A shorter run from the checked CSV extracts is possible with python checks/verify.py followed by python exhibits.py then python review.py and python sensitivity.py. Keep the archive names unchanged.
+
+## Reading guide
+The matched records, older presentation and historical exclusions are preserved in archive/Green_Bonds_Replication_v2_0.zip. Labels inside earlier archives refer to their own analyses. Use the mapping here for v3.2. The supplementary tables S1 to S9 and Figure S1 retain the same numbering as in that matched archive. Its earlier main figures are superseded. The code in that archive reruns its panel and accounting routines and regenerates Figure S1. Selected documentary decisions and cost controls are supplied as tabulations and are not derived from raw reports by the run. Its legacy archive records a narrower institutional study.
+
+* Section 3 and Table 1. The matched archive documents the counts in its data and results directories. Historical screening appears in stage 5. Stage 6 provides the finance-only cohort. Counts in Table 1 are transcribed from the screens. The groups overlap.
+* Figure 1 and Table 2. See checks/data/attribution.csv, checks/results/weights.csv and H1.csv. The historical series uses rolling cohorts. EIB uses annual allocations and total cost. IBRD uses cumulative allocations and eligible commitments. Calculations share neither currency nor denominator between banks.
+* Table 3. Stage 4 uses 34 loans, the closing valuation reconstruction and all orders of updating financial inputs. See shapley.csv, stock mode, sample all, score M. The first attribution in the text uses the nested midpoint identity in attribution.csv. These decompositions are alternatives. Do not sum across them.
+* Table 4. See reestimated.csv and jackknife.csv, with stage 4 model inputs. The allocation equations have 58 observations in 29 projects. The log-level and change equations have distinct outcomes.
+* Figure 2 and Table S10. Use weights.csv, checks.csv, overview.csv and scenarios.csv. The prior eligibility estimate for FY2023 is inferred. The new allocation versus commitment comparison is exploratory. Project deletion results for K are in leave_out.csv and for P in deletions.csv.
+* Figure 3 and Tables 5 and S11. See yearly.csv, indirect_check.csv, H2.csv, summary.csv and records.csv. Signed deviations are in percentage points. The first four periods are retrospective tests. The 0.027 point result after revising inclusion dates is a diagnostic. Stage 6 applied the masked protocol in a different set of families. There is no preregistration.
+* Tables S12 and S13. See stage 7, including test.csv, PH_summary.csv, Sava.csv, carbon.csv and extended.csv. The single-rate amounts here use printed commitment values. The unrounded conditional calculations in the earlier module can therefore differ slightly. Inferred loan shares are scenarios and lack issuer confirmation. The Philippine case does not enter the carbon sample.
+* The source editions, URLs and document locators are listed in the matched archive, checks/data/sources34.csv, checks/data/sources37.csv and each stage archive. citations.csv lists the literature and official references. It is a publication register, not an independent guarantee of future URL availability.
 
 ## Scope
+The archive starts from historical extracts. It does not update the bank databases, establish actual emissions savings, or identify a causal response to loan disbursements. Official reports remain subject to their publishers' terms. The hypotheses and the weighting sensitivity analysis were formulated after inspection of the evidence. The earlier repository version contains a narrower institutional analysis.
 
-This repository contains a descriptive accounting analysis of carbon impact comparability in green bond finance. It combines EIB project disclosures for 2022–2024 (primary comparison: 2023–2024), matched IBRD project disclosures for fiscal 2024–2025, EBRD category diagnostics for 2023–2025, and a NIB December 2025 hierarchy audit. These cases use distinct financial and emissions boundaries and are not pooled into a common efficiency ranking.
+## Additional diagnostics in v3.1
+* Table S14. cab_summary.csv identifies the EIB workbook, worksheet, page-free cell address C3, signed reference value and SHA-256 hash. The values are transcribed inputs. For a separate check, download those exact editions and run python check_sources.py PATH_TO_DIRECTORY. This optional step requires the external workbooks. The article uses positive savings. review.py uses archived project entries for the independent reconstruction. Consult review_results/coverage.csv, growth.csv and eligible_cost.csv. Data for 2019 enter only the matched comparisons in this exercise.
+* Table S15A. membership.csv and membership_pp.csv reconcile 29 projects to the 61 matched operations. The script checks both dates against the loan cohort, splits the change at midpoint shares, and reruns 61 project deletions (broad_deletions.csv). The FY2024 and FY2025 annex links are in checks/data/sources34.csv. For P160408 compare annex rows 41 and 134 with the World Bank completion report ICR00275, 28 January 2025, results framework, net greenhouse gas emissions, final column. https://documents1.worldbank.org/curated/en/099021025112528648/pdf/BOSIB-f0461b9e-3fed-4377-a87a-d7035dfcffea.pdf
+* Table S15B. paired.csv uses a paired project bootstrap with 19,999 replications per row and NumPy generator seed 31122026, drawn sequentially in output order. The gain equals the mean of comparator minus monthly absolute losses in USD million. Earlier allocation levels and changes yield the same error because they have a common opening value. The annual comparator combines eligibility and opening revaluation. portfolio_errors_pp.csv uses the same reconstructed commitments under both rules. The two-period within coefficient is separately checked by first differences of changes.
+* The optional historical replication link was redacted from the legacy audit for anonymous review. Only that optional legacy retrieval needs a separately cached source ZIP. No legacy retrieval is executed by run.py. Its legacy tables are provided in the matched archive. The new analyses use no external downloads. The release is for replication from frozen extracts and does not automate the underlying documentary judgements.
 
-The original EIB numerical results and figures are retained. The additional modules provide IBRD matching, documentary outcome checks, historical project-cost controls and complementary EBRD/NIB diagnostics. The manuscript contains five main tables; supporting comparisons appear in Appendix E. `MANUSCRIPT_MAP.csv` gives the current mapping. Historical numerical output filenames have been retained for reproducibility.
+## Sensitivity analysis in v3.2
 
-## Main findings and interpretation
+Run `python sensitivity.py` to regenerate the six files in sensitivity_results without any third-party dependencies. No researcher or bank credentials are needed. The full run also calls this script. All figures in the new tables use these outputs. The analysis reuses existing observations. The screens are exploratory.
 
-- Among 48 continuing EIB projects, whole-project-cost intensity declines by 42.18% with annual allocation weights, compared with 0.25% with earlier weights fixed. This distinction separates financing composition from revisions to continuing-project inputs.
-- The original 65-project IBRD comparison gives a 2.48% decline. Joint exclusion of seven projects with measurement-basis concerns leaves 58 projects and a +0.016% change. The 38 active projects were outside the completion audit; the remaining cohort is not fully outcome-verified.
-- The completion-document audit covers 31 projects. Historical total costs are accepted for 22; ten also meet the strict annual outcome definition. Their change is +0.015963%, with allocation-rounding bounds of −0.006134% to +0.038065%. The bounds span zero and are not confidence intervals.
-- The expanded 15-project cost cohort includes documented lifetime averages and component reconstructions. Its −0.207916% change must remain separate from the strict annual cohort. Fixed-weight changes are mechanically zero when both outcome inputs and reference costs are constant.
-- EBRD trend direction depends on financing attribution, while NIB category hierarchy affects aggregation. These diagnostics do not establish environmental deterioration, causality or reporting misconduct.
+* Table S16A, precision.csv. Compare the FY2024 carbon entries in their original precision and rounded to the nearest whole tonne with FY2025 entries. Decimal rounding uses half up. All 29 pairs match at the common precision. Rounding is a check only. Main calculations retain printed inputs.
+* Table S16B, cohorts.csv and deletions.csv. The balanced cohort includes 29 projects. The constant group includes the 21 with identical estimates across all three dates. Recompute the baseline and weights after each deletion. Deletions use a single project or the country field in the closing ledger. The broad cohort is matched independently in each interval. M updates all three inputs, W retains opening weights and F retains both opening weights and denominators. Each percentage change is relative to the opening level in the same sample.
+* Table S16, denominator.csv. Project contributions to W minus F equal 100 times opening allocation times closing G times the change in reciprocal commitment, divided by the sum of opening allocation times opening G over opening commitment. The full-cohort contributions are distinct from changes after deleting and renormalising and from the Shapley contributions in Table 3.
+* Table S17, periods.csv. For the 49 historical IBRD pairs and the 214 EIB pairs, count unchanged estimates and calculate M, W and F. For constant estimates F equals the opening level by construction. This does not mechanically determine the accuracy of an allocation reconstruction.
+* Table S17, cebu.csv. The FY2023 dated snapshot of IBRD84440 shows 30 June 2023. Later extensions document continuity. Use the document alongside the snapshot, not as information assumed to have been available earlier. Dropping Cebu is an additional sensitivity check. The 2026 India document clarifies the target status of the annual estimate. Neither later document supplies quantitative inputs to the FY2023–25 loan rule.
+* The dated loan extracts and the programme annexes are archived as tabulated inputs and linked through source registers. See documentary_sources.csv for additional document locations and the new table mapping. References in the older stage archives are local to those stages. Complete raw-source extraction and human scope judgements are outside the offline run.
 
-Historical completion costs are a common reference denominator applied to both reporting vintages. They are not two observed annual cost series and have not been deflated to a common price year. Documentary agreement does not validate counterfactual emissions or financing additionality.
-
-## Folder guide
-
-| Folder | Contents |
-| --- | --- |
-| `code/`, `tests/`, `results/`, `figures/` | Original EIB analysis, validation and derived outputs |
-| `extension/` | EBRD attribution and NIB hierarchy diagnostics |
-| `ibrd/` | Matched IBRD FY2024–FY2025 analysis and initial document tracing |
-| `ibrd_deep/` | Historical cost audit, outcome adjudication and rounding/flag sensitivities |
-
-`README.txt` documents the original EIB method in greater detail. Module guides explain their sample definitions and limits. `DESIGN.txt` and related design records document sequential analytical decisions; they are not public preregistrations.
-
-## Reproduction
-
-Use Python 3.12 with the pinned requirements. The recorded analysis runtime was Python 3.12.14. Run commands from the repository root. The Conda recipe is provided as a recipe only; a fresh Conda environment was not executed during the recorded validation.
-
-```bash
-python -m pip install -r requirements.txt -r extension/requirements.txt -r ibrd/requirements.txt -r ibrd_deep/requirements.txt
-
-# Check distributed files before regenerating outputs.
-python code/verify_bundle.py
-
-# EIB
-python code/acquire_sources.py --source-dir sources
-python code/run_analysis.py --source-dir sources
-python tests/test_analysis.py
-python tests/test_independent_shapley.py
-python code/verify_bundle.py --sources --outputs
-
-# EBRD and NIB
-python extension/acquire_sources.py
-python extension/analyze_ebrd.py
-python extension/analyze_nib.py
-python extension/validate_extension.py
-
-# IBRD matched projects: creates local ibrd/data/project_records.csv.
-python ibrd/acquire_sources.py
-python ibrd/extract_ibrd.py
-python ibrd/analyze_ibrd.py
-python ibrd/audit_outcomes.py
-python ibrd/validate_extraction.py
-python ibrd/validate_analysis.py
-
-# IBRD cost and outcome audit: requires the preceding IBRD inputs.
-python ibrd_deep/acquire_sources.py
-python ibrd_deep/build_audit.py
-python ibrd_deep/analyze_cost.py
-python ibrd_deep/rounding_bounds.py
-python ibrd_deep/validate_cost_audit.py
-```
-
-Acquisition scripts fetch official sources and require exact SHA256 identities. A changed source edition must be investigated; expected hashes must not be silently replaced. Source workbooks/PDFs and complete extracted descriptions are acquired or regenerated locally. They are not included in this repository update. Figure hashes can depend on the rendering platform even when numerical outputs agree.
-
-## Manuscript mapping
-
-| Manuscript item | Repository files | Selection or scope |
-| --- | --- | --- |
-| Table 1 | results/table1_coverage_and_intensities.csv | EIB coverage and aggregate conventions |
-| Table 2 | results/table2_exact_decomposition.csv | Select 2023–2024 relative-GHG population and cost basis |
-| Table 3 | results/fixed_cohort_scope_controls.csv | Matched CAB and combined-stream cohorts |
-| Table 4 | ibrd/results/matched_results.csv | IBRD FY2024–FY2025 matched comparisons |
-| Table 5 | ibrd_deep/results/cost_results.csv; ibrd_deep/results/flag_exclusion_sensitivity.csv | IBRD historical cost and outcome-basis controls |
-| Table E1 | results/deterministic_sensitivities_all.csv | EIB population and scope sensitivities |
-| Table E2 | extension/results/ebrd_category.csv | EBRD category/year diagnostics |
-| Table E3 | extension/results/nib_hierarchy_audit.csv | NIB hierarchy reconciliation |
-| Table E4 | results/published_rule_shapley_bridge.csv | Select the 2023_2024 reconciliation |
-| Figure 1 | figures/figure1_conventions.png | EIB aggregate conventions |
-| Figure 2 | figures/figure2_decomposition.png | EIB observed-set attribution |
-| Figure 3 | figures/figure3_coverage.png | EIB disclosure coverage |
-| Figure 4 | figures/figure4_sensitivity.png | EIB alternative comparisons |
-| Table A1 | README.md; MANUSCRIPT_MAP.csv | EIB execution/output map |
-| Table B1 | extension/README.txt | EBRD/NIB output map |
-| Table C1 | ibrd/results/status_transitions.csv; ibrd/results/outcome_trace.csv; ibrd_deep/results/audit_ledger.csv | Transition traces; current audit supersedes the earlier unresolved P132741 trace |
-| Table D1 | ibrd_deep/results/audit_ledger.csv | Outcome-basis classification across the 31-project audit |
-
-## Validation records
-
-The distributed records document 16 EIB unit tests and an independent subset-formula check across 760 project/model records; 38 extension checks; IBRD agreement across 1,842 extracted fields and 735 analysis checks; and 307 cost/outcome checks, including 53 independently parsed cost/outcome locators. The prior packaged cost-module rerun matched its reviewed outputs using already acquired, hash-verified sources and regenerated IBRD inputs. These records establish extraction and calculation checks, not independent validation of physical environmental outcomes.
-
-This October 8 update changes documentation and manuscript mapping. Analytical scripts and result files are preserved from the reviewed package. It does not claim a new end-to-end acquisition run. Root `CHECKSUMS.sha256` covers the complete update, while module checksum files cover their folders. `BUNDLE_MANIFEST.json` inventories distributed files and their scope.
-
-## Source scope and rights
-
-The update includes original code, derived diagnostics, a minimal 31-project audit index, source locators, metadata and adjudication records. It excludes original issuer workbooks/PDFs, screenshots and full extracted project-description tables. Third-party source rights remain with their respective holders. The existing `LICENSE_CODE.txt` applies to the original `code/` and `tests/` directories; this update does not extend that licence to third-party sources or other materials.
+## File integrity
+Check the files before rerunning with `python integrity.py`. The checksum list refers to distributed files. Outputs may be overwritten on rerun. This release uses standard ZIP archives. If using Git, preserve binary files and line endings. No manuscript, endorsement by a bank or rights over third-party documentation are implied.
