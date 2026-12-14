@@ -1,0 +1,21 @@
+# How Financing Shapes Carbon Metrics in Green Bond Portfolios
+
+Version 4.0 · analytical replication · 14 December 2026
+
+Extract the ZIP, open its top-level directory and use a Python 3.12 environment. Install the dependencies with `python -m pip install -r requirements.txt`. To verify the distributed file hashes before running, use `python integrity4.py`. Then run `python run.py`. This rebuilds analytical outputs and figures offline. Numerical checks abort on discrepancies. Derived files can change after a run, including figure metadata. Source registers, classification decisions and the project annex extracts are fixed inputs. A rerun cannot verify a document interpretation.
+
+## Read the v4 outputs first
+* Table 1. exhibits/table1_panels.csv, scope/status.csv, history/out/balanced.csv and EIB_pairs.csv. For the archived project labels use history/src/register.csv. The 146, 69, 61, 38 and 37 count sequence is documented in the supplement. EIB matches require both x and x0. Identifiers can recur.
+* Table 2. exhibits/table2.csv and EIB_deletions.csv. For the published EIB cells see foundation/cab_summary.csv. The EIB K column in the machine output is only a mathematical cost comparison, never an IBRD commitment series. The two-bank coverage and disclosure checks are in foundation/disclosure_results and the original workbook sources in foundation/disclosure_register.csv.
+* Table 3. exhibits/table3.csv, foundation/checks/data/shapley.csv and history/extra/full.csv (20 projects, start 2022, base, stock). The archived agreement and FX tests are under foundation/archive. Illustrative loan eligibility schedules are not contractual observations.
+* Table 4. exhibits/table4.csv, panel/diagnostics.csv (all2021, all2019, all2018, group id), panel/benchmark.csv and panel/stress.csv. The panel README describes the project and year transformation, small-sample diagnostics and the Quito correction. The older series in history/extra and foundation are comparison data. They do not supersede the corrected model.
+* Table 5. exhibits/table5.csv, scope/controls.csv, scope/roots.csv, scope/subsets.csv, scope/composition_deletions.csv and scope/additions.csv. The selective currency revaluation is a sensitivity test, not a system-wide constant-currency estimate. Use panel/overlap.csv and panel/holdout_metrics.csv to interpret the 100 earlier finance transitions. They overlap later samples.
+* Supplement. exhibits/loan_transfer.csv reconciles the seven substitutions to the common 32-project series in foundation/checks/data/extended.csv. The exact 61 contributions are in scope/contributions61.csv. The remaining exhibits use the files above and the archived source locators. See the supplement's data directory. Figures 1 to 4 are rendered in exhibits4.py. Figure 1 uses the documented screening counts. The archive contains no manuscript.
+
+## Provenance
+The World Bank IBRD loan extracts (Finances One DS00975) are archived under history/raw with their request URLs and SHA-256 values in history/src/api.csv. Source identifiers, pages, native dates and applicable World Bank and EIB attribution are retained. No commercial data are required for the reported tests. Use of the underlying sources remains subject to the providers' terms. English and Turkish module notes refer to their original investigations. Monetary inputs are in millions unless a file specifies currency units. Year denotes the closing year of a transition.
+ 
+## Versions and scope
+The foundation directory is the earlier calculation archive. Its table numbers apply to that release only. The v4 driver runs its matched-sample verify.py from stored inputs, then reruns the loan, eligibility and disclosure modules. Older exploratory regressions inside the nested matched archive are not part of the v4 pipeline. Its optional run_all.py has separate dependencies. history reruns the historical checks. panel rebuilds the row-specific financing series and diagnostics and scope recomputes membership and valuation comparisons. The history and panel input snapshots are intentionally preserved. exhibits4.py checks key cross-module data and definitions. Two independent executions of the pipeline should agree numerically, not necessarily byte for byte.
+
+SHA-256 of ZIP: ca13b8a3a5cb5edf160b502934d110029f2fd4b78e2fcfde26f517edf263817c
