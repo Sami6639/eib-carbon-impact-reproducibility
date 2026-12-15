@@ -1,0 +1,8 @@
+test,projects,P155007_tonnes,first_pct,second_pct,positive_then_negative,single_deletions
+full_M_vs_K,37,1200000,8.993,-2.866,37,37
+M_opening_vs_current_shares,37,1200000,8.261,-3.495,36,37
+M_opening_vs_current_shares,37,520000,11.891,1.739,3,37
+M_opening_vs_current_shares,35,1200000,9.216,-2.693,34,35
+M_opening_vs_current_shares,35,520000,12.878,2.582,3,35
+M_opening_vs_current_shares,25,1200000,0.242,-13.961,20,25
+M_opening_vs_current_shares,25,520000,2.652,-9.669,23,25
