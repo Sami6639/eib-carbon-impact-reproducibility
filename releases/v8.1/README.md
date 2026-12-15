@@ -1,4 +1,4 @@
-# How Financing Weights Can Reverse Reported Carbon Performance in Green Bond Portfolios
+# How Financing Shapes Carbon Metrics in Green Bond Portfolios
 
 ## Replication materials for version 8.1
 
