@@ -1,5 +1,9 @@
 # How Financing Shapes Carbon Metrics in Green Bond Portfolios
 
+[Replication materials for version 8.2](https://github.com/Sami6639/eib-carbon-impact-reproducibility/tree/c7fe32da59d499d51b3198f8440115a15312e45b/releases/v8.2)
+
+Version 8.2 adds the comparison of financial denominators in Section S27 and Table S30. [Analysis script](releases/v8.2/denominators.py) · [Results](releases/v8.2/sensitivity/tableS30.csv)
+
 [Replication materials for version 8.1](https://github.com/Sami6639/eib-carbon-impact-reproducibility/tree/f28750177eae2e5f84c7a2c26103cf0e0b99b316/releases/v8.1)
 
 ## Earlier replication materials
