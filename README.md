@@ -1,5 +1,9 @@
 # How Financing Shapes Carbon Metrics in Green Bond Portfolios
 
+[Replication materials for version 8.5](https://github.com/Sami6639/eib-carbon-impact-reproducibility/tree/4f13aeecb55e104206e0c57b4de180d8da2d98dc/releases/v8.5)
+
+Version 8.5 follows the same 20 IBRD projects across four reports and compares them with the annual matched samples. [Analysis script](releases/v8.5/fixed_cohort.py) · [Table S33](releases/v8.5/sensitivity/tableS33.csv)
+
 [Replication materials for version 8.3](https://github.com/Sami6639/eib-carbon-impact-reproducibility/tree/05c0db369d4c4194f5e00d3da85a2d98a11c59d6/releases/v8.3)
 
 Version 8.3 adds annual comparisons, project exclusions, target thresholds and exchange-rate sensitivity. [Analysis script](releases/v8.3/annual_tests.py) · [Table S31](releases/v8.3/sensitivity/tableS31.csv) · [Table S32](releases/v8.3/sensitivity/tableS32.csv)
