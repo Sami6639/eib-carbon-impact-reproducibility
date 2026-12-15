@@ -1,4 +1,8 @@
-# Carbon Impact Comparability in Green Bond Finance
+# How Financing Shapes Carbon Metrics in Green Bond Portfolios
+
+[Replication materials for version 8.1](https://github.com/Sami6639/eib-carbon-impact-reproducibility/tree/f28750177eae2e5f84c7a2c26103cf0e0b99b316/releases/v8.1)
+
+## Earlier replication materials
 
 Replication materials aligned with the manuscript revision of 8 October 2026.
 
